@@ -201,7 +201,10 @@ public class UserService {
             user.setEmail(req.getEmail());
         }
         if (req.getAddress() != null) user.setAddress(req.getAddress());
-        if (req.getContactInfo() != null) {
+        if (req.getContactInfo() !=
+
+
+                null) {
             // CHANGE THIS VALIDATION BLOCK:
             List<User> existingUsers = userRepository.findByPhone(req.getContactInfo());
             boolean phoneExistsForOtherUser = existingUsers.stream()
@@ -250,6 +253,9 @@ public class UserService {
         boolean phoneExists = !userRepository.findByPhone(req.getContactInfo()).isEmpty();
 
         if (emailExists || phoneExists) {
+            System.out.println(userRepository.findByEmail(req.getEmail()));
+            System.out.println(!userRepository.findByPhone(req.getContactInfo()).isEmpty());
+
             throw new BadRequestException(DUPLICATE_REGISTRATION_MESSAGE);
         }
 

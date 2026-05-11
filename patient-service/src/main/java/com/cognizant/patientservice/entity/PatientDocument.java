@@ -15,6 +15,7 @@ public class PatientDocument {
 
     private Integer patientID; // Simple field, no Foreign Key constraint
     private String docType;
+    @Column(columnDefinition = "LONGTEXT")
     private String fileURI;
 
     @CreationTimestamp

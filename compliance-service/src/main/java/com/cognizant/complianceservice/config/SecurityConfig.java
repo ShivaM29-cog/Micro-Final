@@ -36,6 +36,7 @@ public class SecurityConfig {
                         .accessDeniedHandler(accessDeniedHandler))
                 .authorizeHttpRequests(auth -> auth
                         // Compliance Officer Endpoints
+                        .requestMatchers(HttpMethod.POST,"/api/audit-log/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/compliance").hasRole("COMPLIANCE_OFFICER")
                         .requestMatchers(HttpMethod.PUT,  "/api/compliance/*").hasRole("COMPLIANCE_OFFICER")
                         .requestMatchers(HttpMethod.GET,  "/api/compliance/audit-logs").hasAnyRole("COMPLIANCE_OFFICER", "HOSPITAL_ADMINISTRATOR", "GOVERNMENT_AUDITOR")
