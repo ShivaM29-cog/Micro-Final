@@ -16,8 +16,7 @@ public class CustomUserDetails implements UserDetails {
         this.user = user;
     }
 
-    // THIS IS THE MAGIC METHOD!
-    // It allows "authentication.principal.id" to fetch your userID
+
     public Integer getId() {
         return user.getUserID();
     }

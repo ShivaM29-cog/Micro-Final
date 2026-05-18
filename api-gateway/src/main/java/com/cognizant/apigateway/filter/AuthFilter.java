@@ -31,21 +31,21 @@ public class AuthFilter implements GlobalFilter, Ordered {
 
         String authHeader = exchange.getRequest().getHeaders().getFirst(HttpHeaders.AUTHORIZATION);
 
-        // Case 1: Missing Header
+
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
             return onError(exchange, "Unauthorized: valid JWT token is required.");
         }
 
         String token = authHeader.substring(7);
 
-        // Case 2: Invalid Token (The logic you were looking for)
+
         String invalidReason = jwtUtil.getInvalidReason(token);
         if (invalidReason != null) {
             LOGGER.info("Token validation failed: {}", invalidReason);
             return onError(exchange, invalidReason);
         }
 
-        // Success Path
+
         String username = jwtUtil.extractEmail(token);
         String role = jwtUtil.extractRole(token).get(0);
 
@@ -59,7 +59,7 @@ public class AuthFilter implements GlobalFilter, Ordered {
         return chain.filter(mutatedExchange);
     }
 
-    // Helper method to write the JSON response body in a Reactive way
+
     private Mono<Void> onError(ServerWebExchange exchange, String message) {
         exchange.getResponse().setStatusCode(HttpStatus.UNAUTHORIZED);
         exchange.getResponse().getHeaders().setContentType(org.springframework.http.MediaType.APPLICATION_JSON);

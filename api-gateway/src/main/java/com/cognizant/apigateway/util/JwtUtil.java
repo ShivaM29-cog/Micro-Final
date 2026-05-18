@@ -75,8 +75,7 @@ public class JwtUtil {
     {
         return  Keys.hmacShaKeyFor(secretKey.getBytes());
     }
-    // EXPLICITLY ADDED BY GOWTHAMAN TO HANDLE INVALID TOKEN
-    // Add this method to your existing JwtUtil in the Gateway
+
     public String getInvalidReason(String token) {
         try {
             Jwts.parser().setSigningKey(getSignKey()).parseClaimsJws(token);

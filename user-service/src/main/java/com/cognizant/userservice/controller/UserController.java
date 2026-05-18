@@ -26,7 +26,7 @@ public class UserController {
         return new ResponseEntity<>(userService.register(req), HttpStatus.CREATED);
     }
 
-    // INTERNAL USE ONLY: Used by backend services for authentication.
+
     @GetMapping("/internal/auth/{email}")
     public AuthUserResponse findAuthUserByUsername(@PathVariable("email") String email)
     {
@@ -39,9 +39,7 @@ public class UserController {
         return ResponseEntity.ok(userService.getUsers(status));
     }
 
-    // =====================================================================
-    // NEW: Unified Dynamic Search Endpoint (Uses Query Params)
-    // =====================================================================
+
     @GetMapping("/filter")
     public ResponseEntity<List<UserResponse>> filterUsers(
             @RequestParam(required = false) Integer id,
@@ -50,7 +48,7 @@ public class UserController {
             @RequestParam(required = false) String role) {
         return ResponseEntity.ok(userService.filterUsers(id, email, status, role));
     }
-    // =====================================================================
+
 
     @PutMapping("/{userId}/status")
     public ResponseEntity<UserResponse> updateStatus(
@@ -75,13 +73,13 @@ public class UserController {
         return ResponseEntity.ok(userService.updateUserProfile(userId, req));
     }
 
-    // Returns safe UserResponse DTO without password
+
     @GetMapping("/{id}")
     public ResponseEntity<UserResponse> getUserById(@PathVariable("id") Integer id) {
         return ResponseEntity.ok(userService.getUserResponseById(id));
     }
 
-    // Safe endpoint to search a user by email without leaking password
+
     @GetMapping("/search/{email}")
     public ResponseEntity<UserResponse> getUserByEmail(@PathVariable("email") String email) {
         return ResponseEntity.ok(userService.getUserResponseByEmail(email));

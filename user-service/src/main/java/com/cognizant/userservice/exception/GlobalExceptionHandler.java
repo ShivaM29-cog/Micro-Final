@@ -21,7 +21,7 @@ public class GlobalExceptionHandler {
     private static final String DUPLICATE_REGISTRATION_MESSAGE =
             "This email/phone number already exists. Please try logging in instead.";
 
-    // IMPORTANT: This handles @PreAuthorize failures (Both Role and Ownership)
+
     @ExceptionHandler(AccessDeniedException.class)
     public ResponseEntity<ErrorResponse> handleAccessDenied(AccessDeniedException ex) {
         // This will trigger if an Admin tries to enter or a Patient targets someone else

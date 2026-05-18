@@ -87,9 +87,7 @@ public class UserService {
         return users.stream().map(this::toResponse).collect(Collectors.toList());
     }
 
-    // =====================================================================
-    // NEW: Dynamic Filter Method
-    // =====================================================================
+
     @Transactional(readOnly = true)
     public List<UserResponse> filterUsers(Integer id, String email, String status, String role) {
         log.info("Filtering users with params: id={}, email={}, status={}, role={}", id, email, status, role);
@@ -103,7 +101,7 @@ public class UserService {
                 .map(this::toResponse)
                 .collect(Collectors.toList());
     }
-    // =====================================================================
+
 
     @Transactional
     public UserResponse updateStatus(Integer userId, UserStatusRequest req, Integer adminId) {

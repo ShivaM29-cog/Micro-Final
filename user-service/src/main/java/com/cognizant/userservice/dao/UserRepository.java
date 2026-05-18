@@ -8,7 +8,7 @@ import java.util.List;
 public interface UserRepository extends JpaRepository<User,Integer> {
     User findByEmail(String email);
     List<User> findByStatus(String status);
-    // CHANGE THIS LINE:
+
     List<User> findByPhone(String phone);  // Was: User
 }
 
